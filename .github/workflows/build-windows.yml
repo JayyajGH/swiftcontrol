@@ -28,6 +28,11 @@ jobs:
           flutter pub global activate intl_utils
           flutter pub global run intl_utils:generate
 
+      - name: Ensure runner AppData exists
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path "C:\Users\runneradmin\AppData\Local", "C:\Users\runneradmin\AppData\Roaming" | Out-Null
+
       - name: Build Windows release
         run: flutter build windows --release
 
